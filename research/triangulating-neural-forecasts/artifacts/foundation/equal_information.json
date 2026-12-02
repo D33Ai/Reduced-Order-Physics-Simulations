@@ -1,0 +1,493 @@
+{
+  "design": "Post-hoc equal-information controls on leading rows of the frozen five-checkpoint panel.",
+  "rows": {
+    "train": 256,
+    "cal": 96,
+    "test": 128,
+    "shift": 128
+  },
+  "subset": "first n public episodes in unchanged split order",
+  "mlp": {
+    "architecture": "core concatenated categorical 108-96-64-2 joint-input MLP",
+    "seed": 11,
+    "epochs": 56,
+    "minibatch": 128,
+    "other_settings": "core fixed schedule unchanged; training on 256 rows yields only 112 updates"
+  },
+  "lookup": {
+    "input": "Separate per-axis three-cell tracks for each observed stream. Visual coordinates are the unique lit pixels.",
+    "alpha": 0.1,
+    "smooth_length_cells": 1.0,
+    "smooth_kernel": "exp(-sum over time of squared position differences / 2)",
+    "exact_kernel": "Identity over 729 track IDs per axis.",
+    "fit": "Four scalar readouts per variant, same 256 endpoint labels; axis-specific convex weights learned on 96 calibration episodes."
+  },
+  "oracle": "Known simulator and split-specific emission laws, exact joint observation posterior mean.",
+  "bootstrap": "2,000 paired episode draws, fixed trained predictors and calibration. Positive comparator-minus-panel favors five checkpoints.",
+  "fusion": {
+    "exact_lookup": {
+      "members": [
+        "exact_lookup_visual",
+        "exact_lookup_telemetry"
+      ],
+      "weights_xy": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.06318617628543358,
+          0.9368138237145665
+        ]
+      ]
+    },
+    "smooth_lookup": {
+      "members": [
+        "smooth_lookup_visual",
+        "smooth_lookup_telemetry"
+      ],
+      "weights_xy": [
+        [
+          1.0,
+          0.0
+        ],
+        [
+          0.008879933806347839,
+          0.9911200661936521
+        ]
+      ]
+    }
+  },
+  "scores": {
+    "cal": {
+      "five_checkpoints": {
+        "n": 96,
+        "mse": 1.1694804760127924,
+        "rmse": 1.081425205926324,
+        "mse_xy": [
+          1.8170688778056059,
+          0.5218920742199787
+        ],
+        "mae_xy": [
+          1.0825945263532872,
+          0.443460203145782
+        ],
+        "within_one_cell_euclidean": 0.4166666666666667
+      },
+      "joint_mlp": {
+        "n": 96,
+        "mse": 2.7372510103341865,
+        "rmse": 1.6544639646526564,
+        "mse_xy": [
+          2.4983985738473673,
+          2.9761034468210057
+        ],
+        "mae_xy": [
+          1.2780684605240822,
+          1.3669300377368927
+        ],
+        "within_one_cell_euclidean": 0.16666666666666666
+      },
+      "known_law_oracle": {
+        "n": 96,
+        "mse": 0.003200216417042287,
+        "rmse": 0.056570455337059886,
+        "mse_xy": [
+          0.0003307292702220863,
+          0.006069703563862488
+        ],
+        "mae_xy": [
+          0.005508822274549703,
+          0.022076904341745692
+        ],
+        "within_one_cell_euclidean": 1.0
+      },
+      "exact_lookup_visual": {
+        "n": 96,
+        "mse": 2.524976019326088,
+        "rmse": 1.5890173124689637,
+        "mse_xy": [
+          0.31341167461711356,
+          4.736540364035062
+        ],
+        "mae_xy": [
+          0.1734646831877289,
+          1.7338931566327467
+        ],
+        "within_one_cell_euclidean": 0.40625
+      },
+      "exact_lookup_telemetry": {
+        "n": 96,
+        "mse": 2.718465624191512,
+        "rmse": 1.6487770086314013,
+        "mse_xy": [
+          4.463482079288553,
+          0.9734491690944709
+        ],
+        "mae_xy": [
+          1.6565440121648942,
+          0.40824452158919095
+        ],
+        "within_one_cell_euclidean": 0.34375
+      },
+      "exact_lookup": {
+        "n": 96,
+        "mse": 0.6348317271930141,
+        "rmse": 0.7967632817801119,
+        "mse_xy": [
+          0.31341167461711356,
+          0.9562517797689146
+        ],
+        "mae_xy": [
+          0.1734646831877289,
+          0.48167733340509306
+        ],
+        "within_one_cell_euclidean": 0.7916666666666666
+      },
+      "smooth_lookup_visual": {
+        "n": 96,
+        "mse": 2.321532580965469,
+        "rmse": 1.5236576324638909,
+        "mse_xy": [
+          0.07701011313334537,
+          4.566055048797593
+        ],
+        "mae_xy": [
+          0.09313353490656422,
+          1.5093452327917511
+        ],
+        "within_one_cell_euclidean": 0.4895833333333333
+      },
+      "smooth_lookup_telemetry": {
+        "n": 96,
+        "mse": 1.983844535401351,
+        "rmse": 1.408490161627461,
+        "mse_xy": [
+          3.5211613316962556,
+          0.44652773910644655
+        ],
+        "mae_xy": [
+          1.2797626000076443,
+          0.22166003878635518
+        ],
+        "within_one_cell_euclidean": 0.5208333333333334
+      },
+      "smooth_lookup": {
+        "n": 96,
+        "mse": 0.26160357041883897,
+        "rmse": 0.5114719644504858,
+        "mse_xy": [
+          0.07701011313334537,
+          0.4461970277043326
+        ],
+        "mae_xy": [
+          0.09313353490656422,
+          0.22733303870305732
+        ],
+        "within_one_cell_euclidean": 0.9166666666666666
+      }
+    },
+    "test": {
+      "five_checkpoints": {
+        "n": 128,
+        "mse": 1.0660269149066535,
+        "rmse": 1.0324857940459296,
+        "mse_xy": [
+          1.7560246677831226,
+          0.37602916203018416
+        ],
+        "mae_xy": [
+          1.0648348667720207,
+          0.39335464591068836
+        ],
+        "within_one_cell_euclidean": 0.421875
+      },
+      "joint_mlp": {
+        "n": 128,
+        "mse": 2.901032605698364,
+        "rmse": 1.7032417930811714,
+        "mse_xy": [
+          2.7261418217079463,
+          3.0759233896887825
+        ],
+        "mae_xy": [
+          1.3474454618990421,
+          1.4047412555664778
+        ],
+        "within_one_cell_euclidean": 0.1640625
+      },
+      "known_law_oracle": {
+        "n": 128,
+        "mse": 0.03930892610663225,
+        "rmse": 0.1982647878636856,
+        "mse_xy": [
+          0.00720174721332554,
+          0.07141610499993896
+        ],
+        "mae_xy": [
+          0.015328950406105754,
+          0.03192437884900035
+        ],
+        "within_one_cell_euclidean": 0.9921875
+      },
+      "exact_lookup_visual": {
+        "n": 128,
+        "mse": 3.374068914394936,
+        "rmse": 1.83686388020314,
+        "mse_xy": [
+          1.1949729904437065,
+          5.553164838346166
+        ],
+        "mae_xy": [
+          0.44904060929535194,
+          1.7477725062763212
+        ],
+        "within_one_cell_euclidean": 0.328125
+      },
+      "exact_lookup_telemetry": {
+        "n": 128,
+        "mse": 2.9174455955771696,
+        "rmse": 1.7080531594705035,
+        "mse_xy": [
+          5.225934687890306,
+          0.6089565032640336
+        ],
+        "mae_xy": [
+          1.744676218145694,
+          0.26774220041633967
+        ],
+        "within_one_cell_euclidean": 0.3515625
+      },
+      "exact_lookup": {
+        "n": 128,
+        "mse": 0.9201007703506776,
+        "rmse": 0.9592188334007405,
+        "mse_xy": [
+          1.1949729904437065,
+          0.6452285502576486
+        ],
+        "mae_xy": [
+          0.44904060929535194,
+          0.36038256067206287
+        ],
+        "within_one_cell_euclidean": 0.7421875
+      },
+      "smooth_lookup_visual": {
+        "n": 128,
+        "mse": 2.4097690527128797,
+        "rmse": 1.552343084731233,
+        "mse_xy": [
+          0.15905212298777702,
+          4.660485982437982
+        ],
+        "mae_xy": [
+          0.16188526138177856,
+          1.3868276009137865
+        ],
+        "within_one_cell_euclidean": 0.5390625
+      },
+      "smooth_lookup_telemetry": {
+        "n": 128,
+        "mse": 1.6159228020336511,
+        "rmse": 1.2711895224684835,
+        "mse_xy": [
+          3.085051252393991,
+          0.14679435167331117
+        ],
+        "mae_xy": [
+          1.1983239944595099,
+          0.11509951554208639
+        ],
+        "within_one_cell_euclidean": 0.5625
+      },
+      "smooth_lookup": {
+        "n": 128,
+        "mse": 0.15443815435656533,
+        "rmse": 0.39298620122921024,
+        "mse_xy": [
+          0.15905212298777702,
+          0.14982418572535364
+        ],
+        "mae_xy": [
+          0.16188526138177856,
+          0.12222453526899717
+        ],
+        "within_one_cell_euclidean": 0.921875
+      }
+    },
+    "shift": {
+      "five_checkpoints": {
+        "n": 128,
+        "mse": 0.926116188290321,
+        "rmse": 0.9623493067957815,
+        "mse_xy": [
+          1.473907380845165,
+          0.378324995735477
+        ],
+        "mae_xy": [
+          1.008915543845728,
+          0.40093185023076716
+        ],
+        "within_one_cell_euclidean": 0.4921875
+      },
+      "joint_mlp": {
+        "n": 128,
+        "mse": 2.3179764619843324,
+        "rmse": 1.5224902173690091,
+        "mse_xy": [
+          2.183259867270312,
+          2.4526930566983522
+        ],
+        "mae_xy": [
+          1.1550120785832405,
+          1.2277465593069792
+        ],
+        "within_one_cell_euclidean": 0.2421875
+      },
+      "known_law_oracle": {
+        "n": 128,
+        "mse": 0.01688982872705421,
+        "rmse": 0.12996087383152752,
+        "mse_xy": [
+          0.024767713210646466,
+          0.009011944243461958
+        ],
+        "mae_xy": [
+          0.036037208512781874,
+          0.01979096132829276
+        ],
+        "within_one_cell_euclidean": 1.0
+      },
+      "exact_lookup_visual": {
+        "n": 128,
+        "mse": 2.7508146071706054,
+        "rmse": 1.6585579902947636,
+        "mse_xy": [
+          0.7594725883439315,
+          4.742156625997279
+        ],
+        "mae_xy": [
+          0.31158616128363176,
+          1.649175660781062
+        ],
+        "within_one_cell_euclidean": 0.3515625
+      },
+      "exact_lookup_telemetry": {
+        "n": 128,
+        "mse": 3.044184061127336,
+        "rmse": 1.7447590266645236,
+        "mse_xy": [
+          5.223438847166076,
+          0.8649292750885965
+        ],
+        "mae_xy": [
+          1.7847773149884807,
+          0.32392338282331506
+        ],
+        "within_one_cell_euclidean": 0.34375
+      },
+      "exact_lookup": {
+        "n": 128,
+        "mse": 0.8220680324951074,
+        "rmse": 0.9066796746895275,
+        "mse_xy": [
+          0.7594725883439315,
+          0.8846634766462833
+        ],
+        "mae_xy": [
+          0.31158616128363176,
+          0.40713196369809496
+        ],
+        "within_one_cell_euclidean": 0.796875
+      },
+      "smooth_lookup_visual": {
+        "n": 128,
+        "mse": 2.1908361435342902,
+        "rmse": 1.4801473384546182,
+        "mse_xy": [
+          0.07755382581145724,
+          4.304118461257123
+        ],
+        "mae_xy": [
+          0.10682747498947823,
+          1.4467764554975342
+        ],
+        "within_one_cell_euclidean": 0.484375
+      },
+      "smooth_lookup_telemetry": {
+        "n": 128,
+        "mse": 2.4311632188003314,
+        "rmse": 1.5592187847766366,
+        "mse_xy": [
+          4.754407766728505,
+          0.10791867087215759
+        ],
+        "mae_xy": [
+          1.4890913088459654,
+          0.11937067689619399
+        ],
+        "within_one_cell_euclidean": 0.5234375
+      },
+      "smooth_lookup": {
+        "n": 128,
+        "mse": 0.09337034575562056,
+        "rmse": 0.3055656161213505,
+        "mse_xy": [
+          0.07755382581145724,
+          0.10918686569978389
+        ],
+        "mae_xy": [
+          0.10682747498947823,
+          0.12600044374548883
+        ],
+        "within_one_cell_euclidean": 0.9375
+      }
+    }
+  },
+  "comparator_minus_panel_mse": {
+    "test": {
+      "joint_mlp": {
+        "estimate": 1.8350056907917107,
+        "lo": 1.414478045551807,
+        "hi": 2.2974732691881985
+      },
+      "exact_lookup": {
+        "estimate": -0.14592614455597544,
+        "lo": -0.4835448688812332,
+        "hi": 0.21852458179152348
+      },
+      "smooth_lookup": {
+        "estimate": -0.9115887605500881,
+        "lo": -1.1252569618977541,
+        "hi": -0.7203269747756299
+      },
+      "known_law_oracle": {
+        "estimate": -1.026717988800021,
+        "lo": -1.2485053894104137,
+        "hi": -0.8296846765470304
+      }
+    },
+    "shift": {
+      "joint_mlp": {
+        "estimate": 1.3918602736940113,
+        "lo": 1.026751331945699,
+        "hi": 1.7757700050543475
+      },
+      "exact_lookup": {
+        "estimate": -0.10404815579521384,
+        "lo": -0.4236017391518365,
+        "hi": 0.24914101117721685
+      },
+      "smooth_lookup": {
+        "estimate": -0.8327458425347003,
+        "lo": -1.0178812887858368,
+        "hi": -0.6672716082623834
+      },
+      "known_law_oracle": {
+        "estimate": -0.9092263595632666,
+        "lo": -1.1013875067490373,
+        "hi": -0.7269406866168745
+      }
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "test": "linear centered kernel alignment; Frobenius normalized Gram inner product",
+  "stimuli": "all 729 text prompts; uniform over possible inputs, including physically unlikely histories",
+  "draws": 99,
+  "seed": 50221,
+  "unit": "one complete scalar three-reading prompt",
+  "nulls": {
+    "random_row": "permute second representation rows",
+    "digit_cipher": "independent random 0..8 bijection at each of three positions, applied to second representation. Preserves each same-position token equality and destroys ordinal identity."
+  },
+  "interpretation": "Shared last-token geometry can reflect common serialization, token identity or numeric priors. The cipher also changes digit identities; neither comparison establishes a mechanism for a physical forecast.",
+  "pairs": {
+    "qwen__smol": {
+      "linear_CKA": 0.7077323470770602,
+      "random_row": {
+        "mean": 0.004847058546442708,
+        "q025": 0.0027406282236886693,
+        "q975": 0.009639851233702907,
+        "upper_tail_mc_p": 0.01
+      },
+      "digit_cipher": {
+        "mean": 0.11920519313548587,
+        "q025": 0.03731321132694885,
+        "q975": 0.5332076879368197,
+        "upper_tail_mc_p": 0.01
+      }
+    },
+    "qwen__olmo": {
+      "linear_CKA": 0.6189620573336284,
+      "random_row": {
+        "mean": 0.008332462992764807,
+        "q025": 0.005904994485965299,
+        "q975": 0.013287225577368483,
+        "upper_tail_mc_p": 0.01
+      },
+      "digit_cipher": {
+        "mean": 0.15032786382090668,
+        "q025": 0.07471198421087845,
+        "q975": 0.4787922016916624,
+        "upper_tail_mc_p": 0.01
+      }
+    },
+    "qwen__positional_onehot": {
+      "linear_CKA": 0.26198634809308313,
+      "random_row": {
+        "mean": 0.012872206503621753,
+        "q025": 0.009676709515472072,
+        "q975": 0.016714810695197434,
+        "upper_tail_mc_p": 0.01
+      },
+      "digit_cipher": {
+        "mean": 0.261986348093083,
+        "q025": 0.2619863480930831,
+        "q975": 0.26198634809308313,
+        "upper_tail_mc_p": 1.0
+      }
+    },
+    "qwen__raw_coordinates": {
+      "linear_CKA": 0.27710107125994826,
+      "random_row": {
+        "mean": 0.004602030822813285,
+        "q025": 0.0022252200131024883,
+        "q975": 0.009283082132581302,
+        "upper_tail_mc_p": 0.01
+      },
+      "digit_cipher": {
+        "mean": 0.1030237437356184,
+        "q025": 0.026205673106519913,
+        "q975": 0.2286557707326174,
+        "upper_tail_mc_p": 0.01
+      }
+    },
+    "smol__olmo": {
+      "linear_CKA": 0.5147435126240142,
+      "random_row": {
+        "mean": 0.008166048964096305,
+        "q025": 0.005726448426292677,
+        "q975": 0.012430427033438817,
+        "upper_tail_mc_p": 0.01
+      },
+      "digit_cipher": {
+        "mean": 0.13821765688368146,
+        "q025": 0.07267183866636913,
+        "q975": 0.3809980994484731,
+        "upper_tail_mc_p": 0.01
+      }
+    },
+    "smol__positional_onehot": {
+      "linear_CKA": 0.26459836833222855,
+      "random_row": {
+        "mean": 0.012403576231778233,
+        "q025": 0.008764185442811118,
+        "q975": 0.016153635778708667,
+        "upper_tail_mc_p": 0.01
+      },
+      "digit_cipher": {
+        "mean": 0.26459836833222866,
+        "q025": 0.26459836833222855,
+        "q975": 0.2645983683322286,
+        "upper_tail_mc_p": 1.0
+      }
+    },
+    "smol__raw_coordinates": {
+      "linear_CKA": 0.23804326428453568,
+      "random_row": {
+        "mean": 0.004613904028763984,
+        "q025": 0.0016434809809638502,
+        "q975": 0.009147438669822603,
+        "upper_tail_mc_p": 0.01
+      },
+      "digit_cipher": {
+        "mean": 0.10289383901048514,
+        "q025": 0.03421082937766058,
+        "q975": 0.18252990202730543,
+        "upper_tail_mc_p": 0.01
+      }
+    },
+    "olmo__positional_onehot": {
+      "linear_CKA": 0.36651263543090756,
+      "random_row": {
+        "mean": 0.02230769167568964,
+        "q025": 0.019406505834655505,
+        "q975": 0.02709290301096536,
+        "upper_tail_mc_p": 0.01
+      },
+      "digit_cipher": {
+        "mean": 0.36651263543090756,
+        "q025": 0.36651263543090756,
+        "q975": 0.3665126354309076,
+        "upper_tail_mc_p": 1.0
+      }
+    },
+    "olmo__raw_coordinates": {
+      "linear_CKA": 0.35918054521245923,
+      "random_row": {
+        "mean": 0.008098177299279707,
+        "q025": 0.005193143780713032,
+        "q975": 0.011793891174296373,
+        "upper_tail_mc_p": 0.01
+      },
+      "digit_cipher": {
+        "mean": 0.13868017293421792,
+        "q025": 0.08032553707107389,
+        "q975": 0.256093289383899,
+        "upper_tail_mc_p": 0.01
+      }
+    }
+  }
+}

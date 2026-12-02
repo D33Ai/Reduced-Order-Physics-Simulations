@@ -1,0 +1,19 @@
+{
+  "model": "bartowski/SmolLM2-1.7B-Instruct-GGUF",
+  "revision": "1f03464768bfcc0319fc50da8ff5fb20b6417ba2",
+  "gguf": "SmolLM2-1.7B-Instruct-Q4_K_M.gguf",
+  "sha256": "77665ea4815999596525c636fbeb56ba8b080b46ae85efef4f0d986a139834d7",
+  "llama_cpp": "version: 1.1.0-dev (build 12931, commit cdaf1d9e8)\nbuilt with GNU 11.4.0 for Linux x86_64",
+  "format": "Track: {a},{b},{c}.",
+  "hidden_shape": [
+    729,
+    2048
+  ],
+  "token_count": 6561,
+  "pooling": "last token; llama.cpp default L2 normalization",
+  "threads": 3,
+  "max_batch": 16,
+  "quantization": "Q4_K_M",
+  "supervision": "Separate x/y ridge readouts fitted on 8192 training episodes.",
+  "input": "Each axis uses its own three telemetry readings."
+}

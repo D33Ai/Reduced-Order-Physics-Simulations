@@ -2,6 +2,12 @@
 
 Reduced-order, physics-informed simulations for R&D.
 
+## Triangulating a Neural Forecast
+
+A public reflecting-puck experiment by Kellar A. Moore, with Troy Hamner as contributor and ChatGPT as research assistant. It traces individual CNN prediction changes and tests whether open-weight language and video models improve one another’s forecasts. The study includes matched numeric controls, held-out trajectories and per-episode results.
+
+[Study and replication package](research/triangulating-neural-forecasts/README.md) · [Scientific whitepaper (PDF)](research/triangulating-neural-forecasts/paper/Triangulating_a_Neural_Forecast.pdf)
+
 ## D33 Lunar Cargo Mission v7 — "COLDWATER"
 
 A single-file, fully offline browser simulation of a heavy cargo flight to the lunar south

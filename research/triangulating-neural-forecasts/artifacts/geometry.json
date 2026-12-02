@@ -1,0 +1,2307 @@
+{
+  "protocol": {
+    "estimand": "Recovery of each frozen net's clipped continuous x,y output, without physical labels.",
+    "split_sizes": {
+      "cal": 1024,
+      "test": 2048,
+      "shift": 2048
+    },
+    "anchor_construction": "First calibration half only. Four means of hidden states grouped by emitted coordinates <4 versus >=4 in x,y, ordered low-low, low-high, high-low, high-high.",
+    "min_cases_per_anchor": 16,
+    "readout_fit": "Second calibration half only. Three squared-distance differences, standardized on fit cases. Linear ridge without output clipping.",
+    "fixed_episode": "Index zero on each evaluation split, selected independently of outcomes. Add three centered probe contributions (low-high, high-low, high-high vs low-low reference) to the fit-set mean answer. Signs and values explain the fitted surrogate in this basis and cannot be assigned unique causal significance.",
+    "ridge_n_multiplier": 1e-06,
+    "r2": "1 - total two-axis squared error / two-axis sum of squares about each evaluation-split target mean.",
+    "mse": "Mean grid-coordinate squared error across episodes and both components.",
+    "random_control": "Four random distinct calibration hidden exemplars per draw; same feature width and fitted readout. Scores averaged over draws, predictions are not ensembled.",
+    "equal_count_control": "Shuffle anchor-pool rows into groups of the observed quadrant sizes, take group means and fit the same three-coordinate readout; average scores over independent draws.",
+    "pca3_control": "Fit the top three unsupervised principal components on the anchor pool, then train the same ridge on the readout-fit half.",
+    "shuffled_control": "Hold target-aware anchors fixed; permute the correspondence of readout-fit cases to the emitted answers.",
+    "geometry_identity": "Three squared-distance differences are affine projections along the anchor-difference directions; the four labeled prototypes select a supervised subspace.",
+    "head_replacements": "Centered at readout-fit hidden mean. Retain or remove the orthogonal projection onto the anchor-difference span before applying the original affine head and clip. These may be off-manifold states.",
+    "cka": "Linear CKA between final hidden vectors and true physical endpoints, with row-permutation null, descriptive only.",
+    "draws": 32,
+    "control_seed": 80317,
+    "paired_bootstrap_draws": 1000,
+    "interval_scope": "Paired episode resampling conditional on fitted probes, one trained checkpoint, and fixed random control draws."
+  },
+  "checkpoints": {
+    "cnn_11": {
+      "hidden_width": 64,
+      "anchor_counts": [
+        119,
+        137,
+        122,
+        134
+      ],
+      "anchor_difference_rank": 3,
+      "squared_head_weight_fraction_in_anchor_span": 0.6490670950423364,
+      "splits": {
+        "test": {
+          "n": 2048,
+          "anchor_probe": {
+            "mse": 0.3044318627003621,
+            "r2": 0.9197061552769568
+          },
+          "fixed_episode_zero": {
+            "episode_index": 0,
+            "observed_visual_xy": [
+              [
+                5,
+                3
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ]
+            ],
+            "observed_telemetry_xy": [
+              [
+                6,
+                2
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                2,
+                4
+              ]
+            ],
+            "true_endpoint": [
+              0,
+              7
+            ],
+            "trained_model_endpoint": [
+              1.385706901550293,
+              3.754692316055298
+            ],
+            "probe_baseline_xy": [
+              3.85405629593879,
+              4.027143558487296
+            ],
+            "feature_contributions_xy": [
+              [
+                -0.2744523261723297,
+                0.13037569828666698
+              ],
+              [
+                0.33641697471810117,
+                0.7604207565000969
+              ],
+              [
+                -1.9897717087358717,
+                -0.878296178648942
+              ]
+            ],
+            "probe_endpoint": [
+              1.9262492357486896,
+              4.039643834625118
+            ],
+            "model_minus_probe_xy": [
+              -0.5405423341983966,
+              -0.2849515185698204
+            ]
+          },
+          "random_exemplar_probes_mean": {
+            "mse": 2.2129133334866555,
+            "r2": 0.4163445376300352
+          },
+          "random_exemplar_probe_r2_range": [
+            0.1871243656002637,
+            0.7165574203452704
+          ],
+          "shuffled_readout_targets_probes_mean": {
+            "mse": 3.862496460376728,
+            "r2": -0.01873269204427519
+          },
+          "equal_count_random_group_means_probe": {
+            "mse": 2.1295032132071023,
+            "r2": 0.4383439406709996
+          },
+          "pca3_ridge": {
+            "mse": 0.4189917864791934,
+            "r2": 0.8894909976065695
+          },
+          "calibration_mean": {
+            "mse": 3.808841442197595,
+            "r2": -0.004581191409377183
+          },
+          "wide_ridge": {
+            "mse": 0.0020849409954370704,
+            "r2": 0.9994500972169621
+          },
+          "exact_head_max_abs_error": 6.189014989388397e-07,
+          "trained_head_keep_anchor_span": {
+            "mse": 0.3206585030908905,
+            "r2": 0.9154263820221574
+          },
+          "trained_head_remove_anchor_span": {
+            "mse": 3.5670634266408916,
+            "r2": 0.059187713285277166
+          },
+          "mean_random_mse_minus_anchor_mse": 1.9084814707862932,
+          "paired_episode_bootstrap_ci95_for_fixed_probes": [
+            1.8507351280574647,
+            1.968945575839422
+          ],
+          "state_alignment_to_physical_endpoint": {
+            "cka": 0.4617294959650146,
+            "permuted_mean": 0.0033853053437771755,
+            "permuted_max": 0.005263402381285418,
+            "permutation_p_one_sided": 0.030303030303030304
+          }
+        },
+        "shift": {
+          "n": 2048,
+          "anchor_probe": {
+            "mse": 0.310222204792159,
+            "r2": 0.9212975023440053
+          },
+          "fixed_episode_zero": {
+            "episode_index": 0,
+            "observed_visual_xy": [
+              [
+                7,
+                6
+              ],
+              [
+                7,
+                6
+              ],
+              [
+                7,
+                6
+              ]
+            ],
+            "observed_telemetry_xy": [
+              [
+                8,
+                5
+              ],
+              [
+                8,
+                6
+              ],
+              [
+                7,
+                7
+              ]
+            ],
+            "true_endpoint": [
+              4,
+              6
+            ],
+            "trained_model_endpoint": [
+              3.470571517944336,
+              3.8376691341400146
+            ],
+            "probe_baseline_xy": [
+              3.85405629593879,
+              4.027143558487296
+            ],
+            "feature_contributions_xy": [
+              [
+                1.2301444141172602,
+                -0.5843671985613881
+              ],
+              [
+                0.14723152376154458,
+                0.3327950581959494
+              ],
+              [
+                -1.9297995860942836,
+                -0.8518241537878404
+              ]
+            ],
+            "probe_endpoint": [
+              3.301632647723311,
+              2.923747264334017
+            ],
+            "model_minus_probe_xy": [
+              0.16893887022102483,
+              0.9139218698059977
+            ]
+          },
+          "random_exemplar_probes_mean": {
+            "mse": 2.293648005373271,
+            "r2": 0.4181079755799305
+          },
+          "random_exemplar_probe_r2_range": [
+            0.18543853722052717,
+            0.7131844268184478
+          ],
+          "shuffled_readout_targets_probes_mean": {
+            "mse": 4.015951647201705,
+            "r2": -0.01883559660803802
+          },
+          "equal_count_random_group_means_probe": {
+            "mse": 2.193895271854609,
+            "r2": 0.44341496249014023
+          },
+          "pca3_ridge": {
+            "mse": 0.41504986640840513,
+            "r2": 0.8947030205010198
+          },
+          "calibration_mean": {
+            "mse": 3.9600825436568075,
+            "r2": -0.004661762746819953
+          },
+          "wide_ridge": {
+            "mse": 0.0018730964744101165,
+            "r2": 0.9995248007118462
+          },
+          "exact_head_max_abs_error": 6.006564650107293e-07,
+          "trained_head_keep_anchor_span": {
+            "mse": 0.32911410406836733,
+            "r2": 0.9165046808259608
+          },
+          "trained_head_remove_anchor_span": {
+            "mse": 3.6856268622150776,
+            "r2": 0.06496686889743608
+          },
+          "mean_random_mse_minus_anchor_mse": 1.9834258005811116,
+          "paired_episode_bootstrap_ci95_for_fixed_probes": [
+            1.927593501658082,
+            2.0410923641474885
+          ],
+          "state_alignment_to_physical_endpoint": {
+            "cka": 0.4254306753892934,
+            "permuted_mean": 0.003365146739656117,
+            "permuted_max": 0.005139743938940502,
+            "permutation_p_one_sided": 0.030303030303030304
+          }
+        }
+      }
+    },
+    "cnn_29": {
+      "hidden_width": 64,
+      "anchor_counts": [
+        120,
+        136,
+        133,
+        123
+      ],
+      "anchor_difference_rank": 3,
+      "squared_head_weight_fraction_in_anchor_span": 0.6972296414815067,
+      "splits": {
+        "test": {
+          "n": 2048,
+          "anchor_probe": {
+            "mse": 0.27286927540424727,
+            "r2": 0.9293302193621391
+          },
+          "fixed_episode_zero": {
+            "episode_index": 0,
+            "observed_visual_xy": [
+              [
+                5,
+                3
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ]
+            ],
+            "observed_telemetry_xy": [
+              [
+                6,
+                2
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                2,
+                4
+              ]
+            ],
+            "true_endpoint": [
+              0,
+              7
+            ],
+            "trained_model_endpoint": [
+              1.453162670135498,
+              4.001504898071289
+            ],
+            "probe_baseline_xy": [
+              3.825794671662152,
+              4.06351653393358
+            ],
+            "feature_contributions_xy": [
+              [
+                -0.29848523209306727,
+                0.2758765322297936
+              ],
+              [
+                -0.40791607955286363,
+                0.8717699580329948
+              ],
+              [
+                -0.9212225314274658,
+                -0.9293528720249253
+              ]
+            ],
+            "probe_endpoint": [
+              2.198170828588755,
+              4.281810152171444
+            ],
+            "model_minus_probe_xy": [
+              -0.7450081584532571,
+              -0.2803052541001545
+            ]
+          },
+          "random_exemplar_probes_mean": {
+            "mse": 2.515688425237446,
+            "r2": 0.348467690613552
+          },
+          "random_exemplar_probe_r2_range": [
+            0.10898599752164972,
+            0.5424373780116063
+          ],
+          "shuffled_readout_targets_probes_mean": {
+            "mse": 3.9315272092021094,
+            "r2": -0.01821711159852213
+          },
+          "equal_count_random_group_means_probe": {
+            "mse": 2.4334731349607726,
+            "r2": 0.3697604379201993
+          },
+          "pca3_ridge": {
+            "mse": 1.567208191961015,
+            "r2": 0.5941123859560059
+          },
+          "calibration_mean": {
+            "mse": 3.8820116136197997,
+            "r2": -0.005393182364383131
+          },
+          "wide_ridge": {
+            "mse": 0.0029666548322337186,
+            "r2": 0.9992316729470124
+          },
+          "exact_head_max_abs_error": 5.777909652948665e-07,
+          "trained_head_keep_anchor_span": {
+            "mse": 0.28285558053578264,
+            "r2": 0.9267438893622415
+          },
+          "trained_head_remove_anchor_span": {
+            "mse": 3.601748278596486,
+            "r2": 0.06719156862156306
+          },
+          "mean_random_mse_minus_anchor_mse": 2.242819149833199,
+          "paired_episode_bootstrap_ci95_for_fixed_probes": [
+            2.171191217538633,
+            2.3083432769436882
+          ],
+          "state_alignment_to_physical_endpoint": {
+            "cka": 0.4218136675333474,
+            "permuted_mean": 0.003346244922376686,
+            "permuted_max": 0.0055498834364368105,
+            "permutation_p_one_sided": 0.030303030303030304
+          }
+        },
+        "shift": {
+          "n": 2048,
+          "anchor_probe": {
+            "mse": 0.27006252018062876,
+            "r2": 0.9325114330090551
+          },
+          "fixed_episode_zero": {
+            "episode_index": 0,
+            "observed_visual_xy": [
+              [
+                7,
+                6
+              ],
+              [
+                7,
+                6
+              ],
+              [
+                7,
+                6
+              ]
+            ],
+            "observed_telemetry_xy": [
+              [
+                8,
+                5
+              ],
+              [
+                8,
+                6
+              ],
+              [
+                7,
+                7
+              ]
+            ],
+            "true_endpoint": [
+              4,
+              6
+            ],
+            "trained_model_endpoint": [
+              4.155402183532715,
+              3.8867340087890625
+            ],
+            "probe_baseline_xy": [
+              3.825794671662152,
+              4.06351653393358
+            ],
+            "feature_contributions_xy": [
+              [
+                -0.3438130534377598,
+                0.3177710074720609
+              ],
+              [
+                0.046959865558762456,
+                -0.10035936821189237
+              ],
+              [
+                0.39786509780095763,
+                0.4013764955866272
+              ]
+            ],
+            "probe_endpoint": [
+              3.926806581584112,
+              4.682304668780375
+            ],
+            "model_minus_probe_xy": [
+              0.22859560194860284,
+              -0.7955706599913128
+            ]
+          },
+          "random_exemplar_probes_mean": {
+            "mse": 2.6105531838614153,
+            "r2": 0.3476233084301463
+          },
+          "random_exemplar_probe_r2_range": [
+            0.12091682515595115,
+            0.5386332930146227
+          ],
+          "shuffled_readout_targets_probes_mean": {
+            "mse": 4.068688792189731,
+            "r2": -0.016764473401737146
+          },
+          "equal_count_random_group_means_probe": {
+            "mse": 2.5075813638441704,
+            "r2": 0.3733559445944141
+          },
+          "pca3_ridge": {
+            "mse": 1.6735165243118069,
+            "r2": 0.5817885725648657
+          },
+          "calibration_mean": {
+            "mse": 4.023325645100565,
+            "r2": -0.00542823248537605
+          },
+          "wide_ridge": {
+            "mse": 0.002722239308158028,
+            "r2": 0.9993197129694593
+          },
+          "exact_head_max_abs_error": 4.947394369736458e-07,
+          "trained_head_keep_anchor_span": {
+            "mse": 0.2815435788516286,
+            "r2": 0.929642318861981
+          },
+          "trained_head_remove_anchor_span": {
+            "mse": 3.7155913687016815,
+            "r2": 0.07147449846101783
+          },
+          "mean_random_mse_minus_anchor_mse": 2.3404906636807867,
+          "paired_episode_bootstrap_ci95_for_fixed_probes": [
+            2.270565766376695,
+            2.415412750480915
+          ],
+          "state_alignment_to_physical_endpoint": {
+            "cka": 0.4055822799541508,
+            "permuted_mean": 0.003482521559422121,
+            "permuted_max": 0.005836171276223565,
+            "permutation_p_one_sided": 0.030303030303030304
+          }
+        }
+      }
+    },
+    "cnn_47": {
+      "hidden_width": 64,
+      "anchor_counts": [
+        123,
+        133,
+        134,
+        122
+      ],
+      "anchor_difference_rank": 3,
+      "squared_head_weight_fraction_in_anchor_span": 0.7526098537340092,
+      "splits": {
+        "test": {
+          "n": 2048,
+          "anchor_probe": {
+            "mse": 0.3348369172401716,
+            "r2": 0.9103612279720279
+          },
+          "fixed_episode_zero": {
+            "episode_index": 0,
+            "observed_visual_xy": [
+              [
+                5,
+                3
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ]
+            ],
+            "observed_telemetry_xy": [
+              [
+                6,
+                2
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                2,
+                4
+              ]
+            ],
+            "true_endpoint": [
+              0,
+              7
+            ],
+            "trained_model_endpoint": [
+              1.1226487159729004,
+              3.722158193588257
+            ],
+            "probe_baseline_xy": [
+              3.8887450266629457,
+              3.99267240986228
+            ],
+            "feature_contributions_xy": [
+              [
+                -0.602165357644507,
+                0.10327893115176288
+              ],
+              [
+                -0.30298183404770784,
+                2.0322823758771915
+              ],
+              [
+                -2.029898838606776,
+                -2.5106256533973084
+              ]
+            ],
+            "probe_endpoint": [
+              0.953698996363955,
+              3.617608063493926
+            ],
+            "model_minus_probe_xy": [
+              0.16894971960894534,
+              0.104550130094331
+            ]
+          },
+          "random_exemplar_probes_mean": {
+            "mse": 2.4338564646788727,
+            "r2": 0.3484353320883421
+          },
+          "random_exemplar_probe_r2_range": [
+            0.0964816247599336,
+            0.5426847893978501
+          ],
+          "shuffled_readout_targets_probes_mean": {
+            "mse": 3.799585727125338,
+            "r2": -0.017182339396066615
+          },
+          "equal_count_random_group_means_probe": {
+            "mse": 2.2744204828691603,
+            "r2": 0.3911177392263986
+          },
+          "pca3_ridge": {
+            "mse": 1.2750999044998759,
+            "r2": 0.658644600498548
+          },
+          "calibration_mean": {
+            "mse": 3.751739943730378,
+            "r2": -0.004373604607828652
+          },
+          "wide_ridge": {
+            "mse": 0.0035953441669593876,
+            "r2": 0.9990374949130445
+          },
+          "exact_head_max_abs_error": 7.11910667305915e-07,
+          "trained_head_keep_anchor_span": {
+            "mse": 0.39548097904065405,
+            "r2": 0.8941262820903451
+          },
+          "trained_head_remove_anchor_span": {
+            "mse": 3.751976114517488,
+            "r2": -0.004436829593651215
+          },
+          "mean_random_mse_minus_anchor_mse": 2.0990195474387012,
+          "paired_episode_bootstrap_ci95_for_fixed_probes": [
+            2.0350600794989657,
+            2.1613563766759962
+          ],
+          "state_alignment_to_physical_endpoint": {
+            "cka": 0.40099901138642374,
+            "permuted_mean": 0.0034977941738834365,
+            "permuted_max": 0.0053321937172684615,
+            "permutation_p_one_sided": 0.030303030303030304
+          }
+        },
+        "shift": {
+          "n": 2048,
+          "anchor_probe": {
+            "mse": 0.3362221810395895,
+            "r2": 0.9148455021534804
+          },
+          "fixed_episode_zero": {
+            "episode_index": 0,
+            "observed_visual_xy": [
+              [
+                7,
+                6
+              ],
+              [
+                7,
+                6
+              ],
+              [
+                7,
+                6
+              ]
+            ],
+            "observed_telemetry_xy": [
+              [
+                8,
+                5
+              ],
+              [
+                8,
+                6
+              ],
+              [
+                7,
+                7
+              ]
+            ],
+            "true_endpoint": [
+              4,
+              6
+            ],
+            "trained_model_endpoint": [
+              4.276632785797119,
+              4.734062194824219
+            ],
+            "probe_baseline_xy": [
+              3.8887450266629457,
+              3.99267240986228
+            ],
+            "feature_contributions_xy": [
+              [
+                -0.2501127892010086,
+                0.042897488552166275
+              ],
+              [
+                0.03787014701008702,
+                -0.25401797630005607
+              ],
+              [
+                0.44232578829853203,
+                0.547078726358445
+              ]
+            ],
+            "probe_endpoint": [
+              4.118828172770556,
+              4.328630648472835
+            ],
+            "model_minus_probe_xy": [
+              0.15780461302656335,
+              0.4054315463513838
+            ]
+          },
+          "random_exemplar_probes_mean": {
+            "mse": 2.5942593507811456,
+            "r2": 0.34295574546465046
+          },
+          "random_exemplar_probe_r2_range": [
+            0.09395589401624171,
+            0.5557210595139519
+          ],
+          "shuffled_readout_targets_probes_mean": {
+            "mse": 4.014555711598182,
+            "r2": -0.016760627276304785
+          },
+          "equal_count_random_group_means_probe": {
+            "mse": 2.408412049260378,
+            "r2": 0.3900250184917867
+          },
+          "pca3_ridge": {
+            "mse": 1.461019154884905,
+            "r2": 0.6299698250314985
+          },
+          "calibration_mean": {
+            "mse": 3.965471753862812,
+            "r2": -0.004329205410110282
+          },
+          "wide_ridge": {
+            "mse": 0.004206756106080939,
+            "r2": 0.9989345610611754
+          },
+          "exact_head_max_abs_error": 8.417948578198775e-07,
+          "trained_head_keep_anchor_span": {
+            "mse": 0.37955477276846084,
+            "r2": 0.9038707203063964
+          },
+          "trained_head_remove_anchor_span": {
+            "mse": 3.9856658222243975,
+            "r2": -0.009443727436860838
+          },
+          "mean_random_mse_minus_anchor_mse": 2.258037169741556,
+          "paired_episode_bootstrap_ci95_for_fixed_probes": [
+            2.1918890171306136,
+            2.33332091502537
+          ],
+          "state_alignment_to_physical_endpoint": {
+            "cka": 0.3849854189950459,
+            "permuted_mean": 0.0035207944891363814,
+            "permuted_max": 0.005185275188338347,
+            "permutation_p_one_sided": 0.030303030303030304
+          }
+        }
+      }
+    },
+    "world_11": {
+      "hidden_width": 80,
+      "anchor_counts": [
+        131,
+        124,
+        123,
+        134
+      ],
+      "anchor_difference_rank": 3,
+      "squared_head_weight_fraction_in_anchor_span": 0.08803449393162527,
+      "splits": {
+        "test": {
+          "n": 2048,
+          "anchor_probe": {
+            "mse": 0.6587140103126305,
+            "r2": 0.8270998480431201
+          },
+          "fixed_episode_zero": {
+            "episode_index": 0,
+            "observed_visual_xy": [
+              [
+                5,
+                3
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ]
+            ],
+            "observed_telemetry_xy": [
+              [
+                6,
+                2
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                2,
+                4
+              ]
+            ],
+            "true_endpoint": [
+              0,
+              7
+            ],
+            "trained_model_endpoint": [
+              0.5811247825622559,
+              6.504284858703613
+            ],
+            "probe_baseline_xy": [
+              3.843088261783123,
+              4.103410316631198
+            ],
+            "feature_contributions_xy": [
+              [
+                0.9001674197630025,
+                -5.8820042210443635
+              ],
+              [
+                -4.194305670535304,
+                13.155514689007719
+              ],
+              [
+                0.4832325867603855,
+                -5.036714205411525
+              ]
+            ],
+            "probe_endpoint": [
+              1.0321825977712074,
+              6.340206579183028
+            ],
+            "model_minus_probe_xy": [
+              -0.4510578152089515,
+              0.1640782795205853
+            ]
+          },
+          "random_exemplar_probes_mean": {
+            "mse": 1.4972090151696706,
+            "r2": 0.607010535404908
+          },
+          "random_exemplar_probe_r2_range": [
+            0.36497624329924006,
+            0.7680022218148006
+          ],
+          "shuffled_readout_targets_probes_mean": {
+            "mse": 3.9177388103188053,
+            "r2": -0.028333426990567512
+          },
+          "equal_count_random_group_means_probe": {
+            "mse": 1.4514606241165426,
+            "r2": 0.619018635492402
+          },
+          "pca3_ridge": {
+            "mse": 1.11049532201547,
+            "r2": 0.7085156730873963
+          },
+          "calibration_mean": {
+            "mse": 3.8259985207382163,
+            "r2": -0.004253310641556096
+          },
+          "wide_ridge": {
+            "mse": 0.0004615188230504048,
+            "r2": 0.9998788599097832
+          },
+          "exact_head_max_abs_error": 8.166402514220295e-07,
+          "trained_head_keep_anchor_span": {
+            "mse": 0.7652050577265445,
+            "r2": 0.7991479326569961
+          },
+          "trained_head_remove_anchor_span": {
+            "mse": 4.2962152301586265,
+            "r2": -0.12767643393730488
+          },
+          "mean_random_mse_minus_anchor_mse": 0.8384950048570401,
+          "paired_episode_bootstrap_ci95_for_fixed_probes": [
+            0.8082477464321891,
+            0.8666006730121034
+          ],
+          "state_alignment_to_physical_endpoint": {
+            "cka": 0.5127262191099525,
+            "permuted_mean": 0.0017369304220858075,
+            "permuted_max": 0.0032187995068806295,
+            "permutation_p_one_sided": 0.030303030303030304
+          }
+        },
+        "shift": {
+          "n": 2048,
+          "anchor_probe": {
+            "mse": 0.6877159143595467,
+            "r2": 0.8245740138209992
+          },
+          "fixed_episode_zero": {
+            "episode_index": 0,
+            "observed_visual_xy": [
+              [
+                7,
+                6
+              ],
+              [
+                7,
+                6
+              ],
+              [
+                7,
+                6
+              ]
+            ],
+            "observed_telemetry_xy": [
+              [
+                8,
+                5
+              ],
+              [
+                8,
+                6
+              ],
+              [
+                7,
+                7
+              ]
+            ],
+            "true_endpoint": [
+              4,
+              6
+            ],
+            "trained_model_endpoint": [
+              3.334249496459961,
+              6.131213188171387
+            ],
+            "probe_baseline_xy": [
+              3.843088261783123,
+              4.103410316631198
+            ],
+            "feature_contributions_xy": [
+              [
+                0.9015746196382888,
+                -5.891199350110983
+              ],
+              [
+                0.13966733769738385,
+                -0.4380691005808441
+              ],
+              [
+                -0.8649669121298503,
+                9.015516032853157
+              ]
+            ],
+            "probe_endpoint": [
+              4.019363306988946,
+              6.789657898792528
+            ],
+            "model_minus_probe_xy": [
+              -0.6851138105289847,
+              -0.6584447106211408
+            ]
+          },
+          "random_exemplar_probes_mean": {
+            "mse": 1.4856944799526635,
+            "r2": 0.6210216837149802
+          },
+          "random_exemplar_probe_r2_range": [
+            0.41156028862448557,
+            0.774708953248748
+          ],
+          "shuffled_readout_targets_probes_mean": {
+            "mse": 4.0300961171819925,
+            "r2": -0.028016904932627762
+          },
+          "equal_count_random_group_means_probe": {
+            "mse": 1.4436779960017943,
+            "r2": 0.6317394568229643
+          },
+          "pca3_ridge": {
+            "mse": 1.0974771751535473,
+            "r2": 0.7200500791965095
+          },
+          "calibration_mean": {
+            "mse": 3.932811001039638,
+            "r2": -0.003200935019084916
+          },
+          "wide_ridge": {
+            "mse": 0.000815290486407513,
+            "r2": 0.9997920316592738
+          },
+          "exact_head_max_abs_error": 8.166402514220295e-07,
+          "trained_head_keep_anchor_span": {
+            "mse": 0.798501877214932,
+            "r2": 0.7963141809701115
+          },
+          "trained_head_remove_anchor_span": {
+            "mse": 4.488608946597068,
+            "r2": -0.14497663146559736
+          },
+          "mean_random_mse_minus_anchor_mse": 0.7979785655931165,
+          "paired_episode_bootstrap_ci95_for_fixed_probes": [
+            0.7700533894651775,
+            0.8271745969749783
+          ],
+          "state_alignment_to_physical_endpoint": {
+            "cka": 0.46132991994080125,
+            "permuted_mean": 0.0018910322415438508,
+            "permuted_max": 0.0037884051020550843,
+            "permutation_p_one_sided": 0.030303030303030304
+          }
+        }
+      }
+    },
+    "world_29": {
+      "hidden_width": 80,
+      "anchor_counts": [
+        130,
+        117,
+        133,
+        132
+      ],
+      "anchor_difference_rank": 3,
+      "squared_head_weight_fraction_in_anchor_span": 0.11574422425294995,
+      "splits": {
+        "test": {
+          "n": 2048,
+          "anchor_probe": {
+            "mse": 0.8955229860829574,
+            "r2": 0.7682751091347196
+          },
+          "fixed_episode_zero": {
+            "episode_index": 0,
+            "observed_visual_xy": [
+              [
+                5,
+                3
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ]
+            ],
+            "observed_telemetry_xy": [
+              [
+                6,
+                2
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                2,
+                4
+              ]
+            ],
+            "true_endpoint": [
+              0,
+              7
+            ],
+            "trained_model_endpoint": [
+              0.6788046360015869,
+              6.735482215881348
+            ],
+            "probe_baseline_xy": [
+              3.8885893588885665,
+              4.058509027119726
+            ],
+            "feature_contributions_xy": [
+              [
+                0.1066397267575506,
+                1.1754299031841937
+              ],
+              [
+                -2.800937854331254,
+                1.3315473927937422
+              ],
+              [
+                -0.2900322292607867,
+                -1.2952441037334217
+              ]
+            ],
+            "probe_endpoint": [
+              0.9042590020540762,
+              5.27024221936424
+            ],
+            "model_minus_probe_xy": [
+              -0.22545436605248925,
+              1.4652399965171075
+            ]
+          },
+          "random_exemplar_probes_mean": {
+            "mse": 1.9978048391611958,
+            "r2": 0.48304944091979773
+          },
+          "random_exemplar_probe_r2_range": [
+            0.2799273799039351,
+            0.654757121650553
+          ],
+          "shuffled_readout_targets_probes_mean": {
+            "mse": 3.9519100352347145,
+            "r2": -0.02259342959996191
+          },
+          "equal_count_random_group_means_probe": {
+            "mse": 1.9636358664520976,
+            "r2": 0.4918909799925436
+          },
+          "pca3_ridge": {
+            "mse": 1.2128959963927048,
+            "r2": 0.686151894744331
+          },
+          "calibration_mean": {
+            "mse": 3.8809388677424064,
+            "r2": -0.004228980783666403
+          },
+          "wide_ridge": {
+            "mse": 0.00044713269160180836,
+            "r2": 0.9998843002627806
+          },
+          "exact_head_max_abs_error": 6.351091172973611e-07,
+          "trained_head_keep_anchor_span": {
+            "mse": 1.1396020123166961,
+            "r2": 0.7051173939275328
+          },
+          "trained_head_remove_anchor_span": {
+            "mse": 5.029664408755783,
+            "r2": -0.301472384651835
+          },
+          "mean_random_mse_minus_anchor_mse": 1.1022818530782383,
+          "paired_episode_bootstrap_ci95_for_fixed_probes": [
+            1.0655198035878173,
+            1.1397364574656283
+          ],
+          "state_alignment_to_physical_endpoint": {
+            "cka": 0.43988616519462304,
+            "permuted_mean": 0.001956352174346433,
+            "permuted_max": 0.003267536671372139,
+            "permutation_p_one_sided": 0.030303030303030304
+          }
+        },
+        "shift": {
+          "n": 2048,
+          "anchor_probe": {
+            "mse": 0.910916381377279,
+            "r2": 0.7720892960858937
+          },
+          "fixed_episode_zero": {
+            "episode_index": 0,
+            "observed_visual_xy": [
+              [
+                7,
+                6
+              ],
+              [
+                7,
+                6
+              ],
+              [
+                7,
+                6
+              ]
+            ],
+            "observed_telemetry_xy": [
+              [
+                8,
+                5
+              ],
+              [
+                8,
+                6
+              ],
+              [
+                7,
+                7
+              ]
+            ],
+            "true_endpoint": [
+              4,
+              6
+            ],
+            "trained_model_endpoint": [
+              3.748687744140625,
+              5.99363899230957
+            ],
+            "probe_baseline_xy": [
+              3.8885893588885665,
+              4.058509027119726
+            ],
+            "feature_contributions_xy": [
+              [
+                0.0814505784712569,
+                0.8977840480071118
+              ],
+              [
+                -0.29030928344658935,
+                0.13801111969669885
+              ],
+              [
+                0.08791755338074685,
+                0.39262771906872673
+              ]
+            ],
+            "probe_endpoint": [
+              3.767648207293981,
+              5.486931913892263
+            ],
+            "model_minus_probe_xy": [
+              -0.018960463153355978,
+              0.5067070784173069
+            ]
+          },
+          "random_exemplar_probes_mean": {
+            "mse": 2.0208021330507075,
+            "r2": 0.49439658125550756
+          },
+          "random_exemplar_probe_r2_range": [
+            0.30655603077506766,
+            0.6672904632647465
+          ],
+          "shuffled_readout_targets_probes_mean": {
+            "mse": 4.0876900940073355,
+            "r2": -0.022737482555024613
+          },
+          "equal_count_random_group_means_probe": {
+            "mse": 1.9781932228323662,
+            "r2": 0.5050573037097381
+          },
+          "pca3_ridge": {
+            "mse": 1.2512952245679259,
+            "r2": 0.6869267242680976
+          },
+          "calibration_mean": {
+            "mse": 4.01165801471504,
+            "r2": -0.0037143042855107833
+          },
+          "wide_ridge": {
+            "mse": 0.00043177056271069547,
+            "r2": 0.9998919712776183
+          },
+          "exact_head_max_abs_error": 6.7237255851893e-07,
+          "trained_head_keep_anchor_span": {
+            "mse": 1.131213285933588,
+            "r2": 0.7169711495534821
+          },
+          "trained_head_remove_anchor_span": {
+            "mse": 5.026392593937935,
+            "r2": -0.2576002558006243
+          },
+          "mean_random_mse_minus_anchor_mse": 1.1098857516734286,
+          "paired_episode_bootstrap_ci95_for_fixed_probes": [
+            1.0721284953277985,
+            1.1482034514069988
+          ],
+          "state_alignment_to_physical_endpoint": {
+            "cka": 0.38377711191981134,
+            "permuted_mean": 0.0021913509554392563,
+            "permuted_max": 0.003493035255531945,
+            "permutation_p_one_sided": 0.030303030303030304
+          }
+        }
+      }
+    },
+    "world_47": {
+      "hidden_width": 80,
+      "anchor_counts": [
+        133,
+        111,
+        132,
+        136
+      ],
+      "anchor_difference_rank": 3,
+      "squared_head_weight_fraction_in_anchor_span": 0.07972120178103888,
+      "splits": {
+        "test": {
+          "n": 2048,
+          "anchor_probe": {
+            "mse": 0.5506866522821154,
+            "r2": 0.8581512438704872
+          },
+          "fixed_episode_zero": {
+            "episode_index": 0,
+            "observed_visual_xy": [
+              [
+                5,
+                3
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ]
+            ],
+            "observed_telemetry_xy": [
+              [
+                6,
+                2
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                2,
+                4
+              ]
+            ],
+            "true_endpoint": [
+              0,
+              7
+            ],
+            "trained_model_endpoint": [
+              0.8212563991546631,
+              6.938724517822266
+            ],
+            "probe_baseline_xy": [
+              3.922018241137266,
+              4.082669661846012
+            ],
+            "feature_contributions_xy": [
+              [
+                -1.130484160332428,
+                0.30017942457234886
+              ],
+              [
+                -1.4223958149686375,
+                3.366340716396872
+              ],
+              [
+                -0.8739350964911433,
+                -1.4445520778728365
+              ]
+            ],
+            "probe_endpoint": [
+              0.49520316934505715,
+              6.304637724942396
+            ],
+            "model_minus_probe_xy": [
+              0.32605322980960594,
+              0.6340867928798692
+            ]
+          },
+          "random_exemplar_probes_mean": {
+            "mse": 1.6125683582562838,
+            "r2": 0.5846261847013481
+          },
+          "random_exemplar_probe_r2_range": [
+            0.37455822266909944,
+            0.8169615242440823
+          ],
+          "shuffled_readout_targets_probes_mean": {
+            "mse": 3.9842408948212986,
+            "r2": -0.0262816661864691
+          },
+          "equal_count_random_group_means_probe": {
+            "mse": 1.505782731290527,
+            "r2": 0.6121325865631508
+          },
+          "pca3_ridge": {
+            "mse": 0.7261003189734059,
+            "r2": 0.8129672715966697
+          },
+          "calibration_mean": {
+            "mse": 3.898657945615963,
+            "r2": -0.0042367612657430165
+          },
+          "wide_ridge": {
+            "mse": 0.0006323576066346552,
+            "r2": 0.9998371140111015
+          },
+          "exact_head_max_abs_error": 8.413993066724856e-07,
+          "trained_head_keep_anchor_span": {
+            "mse": 0.6211383668041384,
+            "r2": 0.8400039217396054
+          },
+          "trained_head_remove_anchor_span": {
+            "mse": 4.274549752405212,
+            "r2": -0.1010609443313144
+          },
+          "mean_random_mse_minus_anchor_mse": 1.0618817059741685,
+          "paired_episode_bootstrap_ci95_for_fixed_probes": [
+            1.02970357233212,
+            1.0937923364492008
+          ],
+          "state_alignment_to_physical_endpoint": {
+            "cka": 0.4819842109634674,
+            "permuted_mean": 0.0018578754695313337,
+            "permuted_max": 0.0031772492475580965,
+            "permutation_p_one_sided": 0.030303030303030304
+          }
+        },
+        "shift": {
+          "n": 2048,
+          "anchor_probe": {
+            "mse": 0.5612984110589544,
+            "r2": 0.8613022420319258
+          },
+          "fixed_episode_zero": {
+            "episode_index": 0,
+            "observed_visual_xy": [
+              [
+                7,
+                6
+              ],
+              [
+                7,
+                6
+              ],
+              [
+                7,
+                6
+              ]
+            ],
+            "observed_telemetry_xy": [
+              [
+                8,
+                5
+              ],
+              [
+                8,
+                6
+              ],
+              [
+                7,
+                7
+              ]
+            ],
+            "true_endpoint": [
+              4,
+              6
+            ],
+            "trained_model_endpoint": [
+              3.618370294570923,
+              6.290533065795898
+            ],
+            "probe_baseline_xy": [
+              3.922018241137266,
+              4.082669661846012
+            ],
+            "feature_contributions_xy": [
+              [
+                -1.1354897405097326,
+                0.3015085649796167
+              ],
+              [
+                -0.29261683101428826,
+                0.6925273135510042
+              ],
+              [
+                0.6335700593659901,
+                1.0472458989343638
+              ]
+            ],
+            "probe_endpoint": [
+              3.1274817289792356,
+              6.123951439310996
+            ],
+            "model_minus_probe_xy": [
+              0.49088856559168725,
+              0.16658162648490205
+            ]
+          },
+          "random_exemplar_probes_mean": {
+            "mse": 1.6438823001603522,
+            "r2": 0.5937939874700735
+          },
+          "random_exemplar_probe_r2_range": [
+            0.37448374676236806,
+            0.8292204718609841
+          ],
+          "shuffled_readout_targets_probes_mean": {
+            "mse": 4.154175803410748,
+            "r2": -0.026503654359671502
+          },
+          "equal_count_random_group_means_probe": {
+            "mse": 1.5228781111261993,
+            "r2": 0.6236943210415136
+          },
+          "pca3_ridge": {
+            "mse": 0.7327211936242916,
+            "r2": 0.8189433913065073
+          },
+          "calibration_mean": {
+            "mse": 4.059536687553302,
+            "r2": -0.003118173612016273
+          },
+          "wide_ridge": {
+            "mse": 0.0007613700520296925,
+            "r2": 0.999811864211407
+          },
+          "exact_head_max_abs_error": 7.284315506339567e-07,
+          "trained_head_keep_anchor_span": {
+            "mse": 0.6398235444429039,
+            "r2": 0.8418985527822982
+          },
+          "trained_head_remove_anchor_span": {
+            "mse": 4.524056468114029,
+            "r2": -0.11790177325564266
+          },
+          "mean_random_mse_minus_anchor_mse": 1.082583889101398,
+          "paired_episode_bootstrap_ci95_for_fixed_probes": [
+            1.0496485280316858,
+            1.1171332093332447
+          ],
+          "state_alignment_to_physical_endpoint": {
+            "cka": 0.43762339504903913,
+            "permuted_mean": 0.0020344028248082693,
+            "permuted_max": 0.0035183879723449402,
+            "permutation_p_one_sided": 0.030303030303030304
+          }
+        }
+      }
+    },
+    "mlp_11": {
+      "hidden_width": 64,
+      "anchor_counts": [
+        131,
+        120,
+        125,
+        136
+      ],
+      "anchor_difference_rank": 3,
+      "squared_head_weight_fraction_in_anchor_span": 0.3651950336948877,
+      "splits": {
+        "test": {
+          "n": 2048,
+          "anchor_probe": {
+            "mse": 0.5220116108053684,
+            "r2": 0.8899751471713007
+          },
+          "fixed_episode_zero": {
+            "episode_index": 0,
+            "observed_visual_xy": [
+              [
+                5,
+                3
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ]
+            ],
+            "observed_telemetry_xy": [
+              [
+                6,
+                2
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                2,
+                4
+              ]
+            ],
+            "true_endpoint": [
+              0,
+              7
+            ],
+            "trained_model_endpoint": [
+              0.5024220943450928,
+              6.7297515869140625
+            ],
+            "probe_baseline_xy": [
+              3.7956864442676306,
+              4.06545136962086
+            ],
+            "feature_contributions_xy": [
+              [
+                -0.5930256913846931,
+                0.14670204140945692
+              ],
+              [
+                -2.862134746983238,
+                3.0897380463574837
+              ],
+              [
+                -0.03126107848412368,
+                -0.2447837572463933
+              ]
+            ],
+            "probe_endpoint": [
+              0.30926492741557565,
+              7.057107700141407
+            ],
+            "model_minus_probe_xy": [
+              0.19315716692951712,
+              -0.3273561132273448
+            ]
+          },
+          "random_exemplar_probes_mean": {
+            "mse": 2.4215006088180324,
+            "r2": 0.48961815677094933
+          },
+          "random_exemplar_probe_r2_range": [
+            0.1833197516992935,
+            0.760444731734459
+          ],
+          "shuffled_readout_targets_probes_mean": {
+            "mse": 4.889936879965773,
+            "r2": -0.03065635787258647
+          },
+          "equal_count_random_group_means_probe": {
+            "mse": 2.1960370209049747,
+            "r2": 0.5371393183023809
+          },
+          "pca3_ridge": {
+            "mse": 0.6158009156445001,
+            "r2": 0.8702070917330109
+          },
+          "calibration_mean": {
+            "mse": 4.7723918251932975,
+            "r2": -0.005881281831404239
+          },
+          "wide_ridge": {
+            "mse": 0.0027362570520890733,
+            "r2": 0.999423276660469
+          },
+          "exact_head_max_abs_error": 8.186302453694339e-07,
+          "trained_head_keep_anchor_span": {
+            "mse": 0.5314356246123024,
+            "r2": 0.8879888393752656
+          },
+          "trained_head_remove_anchor_span": {
+            "mse": 4.60399643195104,
+            "r2": 0.02961156540608434
+          },
+          "mean_random_mse_minus_anchor_mse": 1.8994889980126644,
+          "paired_episode_bootstrap_ci95_for_fixed_probes": [
+            1.8461647390387552,
+            1.9514305578110067
+          ],
+          "state_alignment_to_physical_endpoint": {
+            "cka": 0.6602398854197364,
+            "permuted_mean": 0.002639967497473769,
+            "permuted_max": 0.004868588049313995,
+            "permutation_p_one_sided": 0.030303030303030304
+          }
+        },
+        "shift": {
+          "n": 2048,
+          "anchor_probe": {
+            "mse": 0.5202363169868534,
+            "r2": 0.8857674595493144
+          },
+          "fixed_episode_zero": {
+            "episode_index": 0,
+            "observed_visual_xy": [
+              [
+                7,
+                6
+              ],
+              [
+                7,
+                6
+              ],
+              [
+                7,
+                6
+              ]
+            ],
+            "observed_telemetry_xy": [
+              [
+                8,
+                5
+              ],
+              [
+                8,
+                6
+              ],
+              [
+                7,
+                7
+              ]
+            ],
+            "true_endpoint": [
+              4,
+              6
+            ],
+            "trained_model_endpoint": [
+              3.495734453201294,
+              6.1910529136657715
+            ],
+            "probe_baseline_xy": [
+              3.7956864442676306,
+              4.06545136962086
+            ],
+            "feature_contributions_xy": [
+              [
+                -0.2577370892922098,
+                0.06375871685729569
+              ],
+              [
+                -0.4434327316884168,
+                0.47869548543863677
+              ],
+              [
+                0.16595810744236947,
+                1.2995024821640475
+              ]
+            ],
+            "probe_endpoint": [
+              3.2604747307293733,
+              5.90740805408084
+            ],
+            "model_minus_probe_xy": [
+              0.23525972247192062,
+              0.2836448595849319
+            ]
+          },
+          "random_exemplar_probes_mean": {
+            "mse": 2.3525273095714536,
+            "r2": 0.48343634944894687
+          },
+          "random_exemplar_probe_r2_range": [
+            0.19443928951431577,
+            0.767025743672239
+          ],
+          "shuffled_readout_targets_probes_mean": {
+            "mse": 4.694949658081092,
+            "r2": -0.030908472205400273
+          },
+          "equal_count_random_group_means_probe": {
+            "mse": 2.141581419518408,
+            "r2": 0.529755462766442
+          },
+          "pca3_ridge": {
+            "mse": 0.6067619839294717,
+            "r2": 0.8667683116115225
+          },
+          "calibration_mean": {
+            "mse": 4.581890473473975,
+            "r2": -0.00608314291321177
+          },
+          "wide_ridge": {
+            "mse": 0.0036612714672920894,
+            "r2": 0.9991960646972692
+          },
+          "exact_head_max_abs_error": 7.769597303308728e-07,
+          "trained_head_keep_anchor_span": {
+            "mse": 0.5298073713336735,
+            "r2": 0.8836658649140892
+          },
+          "trained_head_remove_anchor_span": {
+            "mse": 4.388405281409733,
+            "r2": 0.03640198222588109
+          },
+          "mean_random_mse_minus_anchor_mse": 1.8322909925846,
+          "paired_episode_bootstrap_ci95_for_fixed_probes": [
+            1.7817825393651063,
+            1.8768400838840873
+          ],
+          "state_alignment_to_physical_endpoint": {
+            "cka": 0.644489435247475,
+            "permuted_mean": 0.0027431243525163776,
+            "permuted_max": 0.004160469609588704,
+            "permutation_p_one_sided": 0.030303030303030304
+          }
+        }
+      }
+    },
+    "mlp_29": {
+      "hidden_width": 64,
+      "anchor_counts": [
+        131,
+        121,
+        129,
+        131
+      ],
+      "anchor_difference_rank": 3,
+      "squared_head_weight_fraction_in_anchor_span": 0.4443961623000661,
+      "splits": {
+        "test": {
+          "n": 2048,
+          "anchor_probe": {
+            "mse": 0.3426488002634957,
+            "r2": 0.9270389789631017
+          },
+          "fixed_episode_zero": {
+            "episode_index": 0,
+            "observed_visual_xy": [
+              [
+                5,
+                3
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ]
+            ],
+            "observed_telemetry_xy": [
+              [
+                6,
+                2
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                2,
+                4
+              ]
+            ],
+            "true_endpoint": [
+              0,
+              7
+            ],
+            "trained_model_endpoint": [
+              1.0655457973480225,
+              6.947118759155273
+            ],
+            "probe_baseline_xy": [
+              3.794896279461682,
+              4.038821023888886
+            ],
+            "feature_contributions_xy": [
+              [
+                -1.808945286783181,
+                0.2558036889666128
+              ],
+              [
+                -0.6105628592781586,
+                1.4595830243654166
+              ],
+              [
+                0.6993354626035168,
+                1.5342326351655813
+              ]
+            ],
+            "probe_endpoint": [
+              2.0747235960038592,
+              7.288440372386496
+            ],
+            "model_minus_probe_xy": [
+              -1.0091777986558368,
+              -0.3413216132312229
+            ]
+          },
+          "random_exemplar_probes_mean": {
+            "mse": 2.47876628432845,
+            "r2": 0.4721904209868336
+          },
+          "random_exemplar_probe_r2_range": [
+            0.20885656849957435,
+            0.7693199360247664
+          ],
+          "shuffled_readout_targets_probes_mean": {
+            "mse": 4.818035128848393,
+            "r2": -0.0259156375918963
+          },
+          "equal_count_random_group_means_probe": {
+            "mse": 2.187363469309558,
+            "r2": 0.5342395129447073
+          },
+          "pca3_ridge": {
+            "mse": 0.5203864026646994,
+            "r2": 0.8891928900876415
+          },
+          "calibration_mean": {
+            "mse": 4.723333692857238,
+            "r2": -0.005750636406245624
+          },
+          "wide_ridge": {
+            "mse": 0.003041211766311408,
+            "r2": 0.9993524275716451
+          },
+          "exact_head_max_abs_error": 8.619547067212352e-07,
+          "trained_head_keep_anchor_span": {
+            "mse": 0.3565491849991854,
+            "r2": 0.9240791371007
+          },
+          "trained_head_remove_anchor_span": {
+            "mse": 4.681661450242896,
+            "r2": 0.003122732967006492
+          },
+          "mean_random_mse_minus_anchor_mse": 2.136117484064954,
+          "paired_episode_bootstrap_ci95_for_fixed_probes": [
+            2.0804182754110823,
+            2.1895743393841385
+          ],
+          "state_alignment_to_physical_endpoint": {
+            "cka": 0.6365118871577565,
+            "permuted_mean": 0.002666564833886692,
+            "permuted_max": 0.004554473588685632,
+            "permutation_p_one_sided": 0.030303030303030304
+          }
+        },
+        "shift": {
+          "n": 2048,
+          "anchor_probe": {
+            "mse": 0.3393527831196018,
+            "r2": 0.9255134084701828
+          },
+          "fixed_episode_zero": {
+            "episode_index": 0,
+            "observed_visual_xy": [
+              [
+                7,
+                6
+              ],
+              [
+                7,
+                6
+              ],
+              [
+                7,
+                6
+              ]
+            ],
+            "observed_telemetry_xy": [
+              [
+                8,
+                5
+              ],
+              [
+                8,
+                6
+              ],
+              [
+                7,
+                7
+              ]
+            ],
+            "true_endpoint": [
+              4,
+              6
+            ],
+            "trained_model_endpoint": [
+              3.6125450134277344,
+              6.296339988708496
+            ],
+            "probe_baseline_xy": [
+              3.794896279461682,
+              4.038821023888886
+            ],
+            "feature_contributions_xy": [
+              [
+                -0.8480495133121196,
+                0.11992302670322966
+              ],
+              [
+                0.22346201457617668,
+                -0.5341978440213199
+              ],
+              [
+                1.1473285578441264,
+                2.517059424026223
+              ]
+            ],
+            "probe_endpoint": [
+              4.317637338569865,
+              6.141605630597018
+            ],
+            "model_minus_probe_xy": [
+              -0.7050923251421306,
+              0.15473435811147773
+            ]
+          },
+          "random_exemplar_probes_mean": {
+            "mse": 2.4369260271067494,
+            "r2": 0.4651043910681405
+          },
+          "random_exemplar_probe_r2_range": [
+            0.20993720533634164,
+            0.7609129972823074
+          ],
+          "shuffled_readout_targets_probes_mean": {
+            "mse": 4.677036092736824,
+            "r2": -0.02659089401697301
+          },
+          "equal_count_random_group_means_probe": {
+            "mse": 2.14267275568935,
+            "r2": 0.5296918184435497
+          },
+          "pca3_ridge": {
+            "mse": 0.5432099468854387,
+            "r2": 0.8807675686150805
+          },
+          "calibration_mean": {
+            "mse": 4.58331118273711,
+            "r2": -0.0060186475684826934
+          },
+          "wide_ridge": {
+            "mse": 0.002934081621444253,
+            "r2": 0.9993559807076207
+          },
+          "exact_head_max_abs_error": 8.693663922088035e-07,
+          "trained_head_keep_anchor_span": {
+            "mse": 0.3557081780090181,
+            "r2": 0.921923464084763
+          },
+          "trained_head_remove_anchor_span": {
+            "mse": 4.619515731584607,
+            "r2": -0.013965402614173117
+          },
+          "mean_random_mse_minus_anchor_mse": 2.0975732439871475,
+          "paired_episode_bootstrap_ci95_for_fixed_probes": [
+            2.0408081418678337,
+            2.1535696029848754
+          ],
+          "state_alignment_to_physical_endpoint": {
+            "cka": 0.6224550896029274,
+            "permuted_mean": 0.0027634700825212586,
+            "permuted_max": 0.005042819348651712,
+            "permutation_p_one_sided": 0.030303030303030304
+          }
+        }
+      }
+    },
+    "mlp_47": {
+      "hidden_width": 64,
+      "anchor_counts": [
+        128,
+        128,
+        131,
+        125
+      ],
+      "anchor_difference_rank": 3,
+      "squared_head_weight_fraction_in_anchor_span": 0.4485282587048468,
+      "splits": {
+        "test": {
+          "n": 2048,
+          "anchor_probe": {
+            "mse": 0.31127349072958244,
+            "r2": 0.9343899443259183
+          },
+          "fixed_episode_zero": {
+            "episode_index": 0,
+            "observed_visual_xy": [
+              [
+                5,
+                3
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ]
+            ],
+            "observed_telemetry_xy": [
+              [
+                6,
+                2
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                2,
+                4
+              ]
+            ],
+            "true_endpoint": [
+              0,
+              7
+            ],
+            "trained_model_endpoint": [
+              0.5478968620300293,
+              6.837667942047119
+            ],
+            "probe_baseline_xy": [
+              3.821682447101921,
+              4.059214176610112
+            ],
+            "feature_contributions_xy": [
+              [
+                0.011355179288881242,
+                1.8497705862599665
+              ],
+              [
+                -1.978897729063118,
+                0.5546377718486523
+              ],
+              [
+                0.051467112279795696,
+                0.14517849060335308
+              ]
+            ],
+            "probe_endpoint": [
+              1.9056070096074798,
+              6.608801025322084
+            ],
+            "model_minus_probe_xy": [
+              -1.3577101475774505,
+              0.22886691672503545
+            ]
+          },
+          "random_exemplar_probes_mean": {
+            "mse": 2.290780481000493,
+            "r2": 0.5171505464751798
+          },
+          "random_exemplar_probe_r2_range": [
+            0.19572974741223004,
+            0.8255978169905219
+          ],
+          "shuffled_readout_targets_probes_mean": {
+            "mse": 4.888981927440366,
+            "r2": -0.03049692955577199
+          },
+          "equal_count_random_group_means_probe": {
+            "mse": 2.184017448424453,
+            "r2": 0.539653999932876
+          },
+          "pca3_ridge": {
+            "mse": 0.3655485091961532,
+            "r2": 0.9229498856978704
+          },
+          "calibration_mean": {
+            "mse": 4.7678410583283615,
+            "r2": -0.004962923597808588
+          },
+          "wide_ridge": {
+            "mse": 0.0038955620913060825,
+            "r2": 0.9991788955587148
+          },
+          "exact_head_max_abs_error": 6.823400706679195e-07,
+          "trained_head_keep_anchor_span": {
+            "mse": 0.3112710758255174,
+            "r2": 0.9343904533380728
+          },
+          "trained_head_remove_anchor_span": {
+            "mse": 4.547867323929761,
+            "r2": 0.04140301950547354
+          },
+          "mean_random_mse_minus_anchor_mse": 1.9795069902709104,
+          "paired_episode_bootstrap_ci95_for_fixed_probes": [
+            1.923532911358942,
+            2.0359584000540396
+          ],
+          "state_alignment_to_physical_endpoint": {
+            "cka": 0.6779373110252419,
+            "permuted_mean": 0.002846076081525987,
+            "permuted_max": 0.005038491544801237,
+            "permutation_p_one_sided": 0.030303030303030304
+          }
+        },
+        "shift": {
+          "n": 2048,
+          "anchor_probe": {
+            "mse": 0.32496747726181585,
+            "r2": 0.9292252001637594
+          },
+          "fixed_episode_zero": {
+            "episode_index": 0,
+            "observed_visual_xy": [
+              [
+                7,
+                6
+              ],
+              [
+                7,
+                6
+              ],
+              [
+                7,
+                6
+              ]
+            ],
+            "observed_telemetry_xy": [
+              [
+                8,
+                5
+              ],
+              [
+                8,
+                6
+              ],
+              [
+                7,
+                7
+              ]
+            ],
+            "true_endpoint": [
+              4,
+              6
+            ],
+            "trained_model_endpoint": [
+              3.6740150451660156,
+              5.778196334838867
+            ],
+            "probe_baseline_xy": [
+              3.821682447101921,
+              4.059214176610112
+            ],
+            "feature_contributions_xy": [
+              [
+                0.007458332766438577,
+                1.2149702107659333
+              ],
+              [
+                0.06005382662928735,
+                -0.01683165335099074
+              ],
+              [
+                0.21450576689324474,
+                0.6050781185075572
+              ]
+            ],
+            "probe_endpoint": [
+              4.103700373390891,
+              5.862430852532611
+            ],
+            "model_minus_probe_xy": [
+              -0.4296853282248758,
+              -0.08423451769374424
+            ]
+          },
+          "random_exemplar_probes_mean": {
+            "mse": 2.2683240409446537,
+            "r2": 0.5059807790173166
+          },
+          "random_exemplar_probe_r2_range": [
+            0.17478404062471586,
+            0.8208209808602372
+          ],
+          "shuffled_readout_targets_probes_mean": {
+            "mse": 4.733189771771949,
+            "r2": -0.030843337021721595
+          },
+          "equal_count_random_group_means_probe": {
+            "mse": 2.1417631221014295,
+            "r2": 0.5335445333157298
+          },
+          "pca3_ridge": {
+            "mse": 0.3706412612723627,
+            "r2": 0.9192778880562597
+          },
+          "calibration_mean": {
+            "mse": 4.614764678748225,
+            "r2": -0.00505148755738416
+          },
+          "wide_ridge": {
+            "mse": 0.0037335166567154703,
+            "r2": 0.9991868758797318
+          },
+          "exact_head_max_abs_error": 5.953593849028493e-07,
+          "trained_head_keep_anchor_span": {
+            "mse": 0.3208803788191751,
+            "r2": 0.9301153310058556
+          },
+          "trained_head_remove_anchor_span": {
+            "mse": 4.31807875454779,
+            "r2": 0.059563861265964246
+          },
+          "mean_random_mse_minus_anchor_mse": 1.9433565636828378,
+          "paired_episode_bootstrap_ci95_for_fixed_probes": [
+            1.8923609940437784,
+            1.993892252135448
+          ],
+          "state_alignment_to_physical_endpoint": {
+            "cka": 0.6664622731346888,
+            "permuted_mean": 0.0028020247628574384,
+            "permuted_max": 0.0047094805025038825,
+            "permutation_p_one_sided": 0.030303030303030304
+          }
+        }
+      }
+    }
+  }
+}

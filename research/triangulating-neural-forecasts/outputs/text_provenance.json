@@ -1,0 +1,19 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+  "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+  "gguf": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+  "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "llama_cpp": "version: 1.1.0-dev (build 12931, commit cdaf1d9e8)\nbuilt with GNU 11.4.0 for Linux x86_64",
+  "format": "Track: {a},{b},{c}.",
+  "hidden_shape": [
+    729,
+    1536
+  ],
+  "token_count": 6561,
+  "pooling": "last token; llama.cpp default L2 normalization",
+  "threads": 3,
+  "max_batch": 16,
+  "quantization": "Q4_K_M",
+  "supervision": "Separate x/y ridge readouts fitted on 8192 training episodes.",
+  "input": "Each axis uses its own three telemetry readings."
+}

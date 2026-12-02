@@ -1,0 +1,42 @@
+{
+  "model": "facebook/vjepa2-vitl-fpc64-256",
+  "revision": "995ed017ecd861661bf87bf134adf0e76927198c",
+  "parameters": 325971328,
+  "versions": {
+    "torch": "2.7.1+cpu",
+    "transformers": "4.56.2",
+    "numpy": "2.3.5"
+  },
+  "runtime": {
+    "device": "cpu",
+    "dtype": "bfloat16",
+    "crop": 48,
+    "threads": 2,
+    "batch": 6,
+    "seconds_after_load": 57.05
+  },
+  "split_sizes": {
+    "train": 256,
+    "cal": 96,
+    "test": 128,
+    "shift": 128
+  },
+  "mse": {
+    "train": {
+      "past": 0.14546545424345786,
+      "future_latent": 0.4027723463102436
+    },
+    "cal": {
+      "past": 4.01075270293012,
+      "future_latent": 4.521978748007082
+    },
+    "test": {
+      "past": 3.930940081645485,
+      "future_latent": 4.835722761523149
+    },
+    "shift": {
+      "past": 2.903418899975912,
+      "future_latent": 3.814133402535468
+    }
+  }
+}
