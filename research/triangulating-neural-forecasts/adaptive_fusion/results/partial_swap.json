@@ -1,0 +1,115 @@
+{
+  "design": "Post-hoc partial-port stress on the original test episodes with unchanged endpoint targets, frozen gate and frozen expert calibrations.",
+  "metric": "endpoint mean squared coordinate error (cells squared)",
+  "episodes": 2048,
+  "gate_states": [
+    "whole port nominal",
+    "whole port reversed"
+  ],
+  "scenarios": {
+    "nominal": {
+      "swapped_xy": [
+        false,
+        false
+      ],
+      "mse": {
+        "cnn": 1.3588727247205803,
+        "world": 1.2704699179089805,
+        "equal": 0.6953796193470032,
+        "fixed": 0.1435740082536407,
+        "feedback32": 0.15160119099885713,
+        "output_gate": 0.19032087146742452,
+        "route_current": 0.20272477688737328,
+        "route_history": 0.16326579210770142
+      },
+      "known_wiring_frozen_pair_mse": 0.1435740082536407,
+      "fixed_minus_route_current_mean": -0.05915076863373263,
+      "fixed_minus_route_current_paired_episode_ci95": [
+        -0.10580477971128395,
+        -0.024213021094190317
+      ],
+      "mean_probability_full_reversal": {
+        "route_current": 0.037138421984672376,
+        "route_history": 0.009953800376633442
+      }
+    },
+    "both": {
+      "swapped_xy": [
+        true,
+        true
+      ],
+      "mse": {
+        "cnn": 1.749532525604993,
+        "world": 1.7748816907624638,
+        "equal": 1.1451394472712855,
+        "fixed": 2.7269086318920874,
+        "feedback32": 0.6927159604812281,
+        "output_gate": 0.7159961938809611,
+        "route_current": 0.20272477688737328,
+        "route_history": 0.16326579210770142
+      },
+      "known_wiring_frozen_pair_mse": 0.1435740082536407,
+      "fixed_minus_route_current_mean": 2.524183855004714,
+      "fixed_minus_route_current_paired_episode_ci95": [
+        2.3336902075014256,
+        2.72056754021324
+      ],
+      "mean_probability_full_reversal": {
+        "route_current": 0.9628615780153276,
+        "route_history": 0.9900461996233666
+      }
+    },
+    "x_only": {
+      "swapped_xy": [
+        true,
+        false
+      ],
+      "mse": {
+        "cnn": 2.627121195669054,
+        "world": 0.3020829555945434,
+        "equal": 0.873457931069725,
+        "fixed": 1.309115988926348,
+        "feedback32": 0.3212554672526729,
+        "output_gate": 1.0816753568662745,
+        "route_current": 1.10238578871114,
+        "route_history": 1.1219404719292658
+      },
+      "known_wiring_frozen_pair_mse": 0.1435740082536407,
+      "fixed_minus_route_current_mean": 0.206730200215208,
+      "fixed_minus_route_current_paired_episode_ci95": [
+        0.07566373613272916,
+        0.33551187166412105
+      ],
+      "mean_probability_full_reversal": {
+        "route_current": 0.49670510157546255,
+        "route_history": 0.4985595042453924
+      }
+    },
+    "y_only": {
+      "swapped_xy": [
+        false,
+        true
+      ],
+      "mse": {
+        "cnn": 0.448350264800509,
+        "world": 2.7643062818075554,
+        "equal": 0.957477356433075,
+        "fixed": 1.5597660579967967,
+        "feedback32": 0.45931886817216283,
+        "output_gate": 1.2325561021176519,
+        "route_current": 1.10238578871114,
+        "route_history": 1.1219404719292658
+      },
+      "known_wiring_frozen_pair_mse": 0.1435740082536407,
+      "fixed_minus_route_current_mean": 0.4573802692856567,
+      "fixed_minus_route_current_paired_episode_ci95": [
+        0.32909558147074613,
+        0.5832286148505379
+      ],
+      "mean_probability_full_reversal": {
+        "route_current": 0.5032948984245375,
+        "route_history": 0.5014404957546077
+      }
+    }
+  }
+}

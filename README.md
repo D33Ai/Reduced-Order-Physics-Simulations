@@ -1,12 +1,14 @@
 # Reduced-Order Physics Simulations
 
-Reduced-order, physics-informed simulations for R&D.
-
 ## Triangulating a Neural Forecast
 
-A public reflecting-puck experiment by Kellar A. Moore, with Troy Hamner as contributor and ChatGPT as research assistant. It traces individual CNN prediction changes and tests whether open-weight language and video models improve one another’s forecasts. The study includes matched numeric controls, held-out trajectories and per-episode results.
+**When two simulated sensors exchanged their reliable axes, changing which readings reached each frozen forecaster cut mean squared error by 78.2% compared with reweighting the forecasts they had already made.** Both methods used the same three observed frames to judge sensor reliability. Across 6,144 newly simulated puck episodes, error fell from 0.7066 to 0.1543 cells².
 
-[Study and replication package](research/triangulating-neural-forecasts/README.md) · [Scientific whitepaper (PDF)](research/triangulating-neural-forecasts/paper/Triangulating_a_Neural_Forecast.pdf)
+When the reversal persisted, using recent readings brought error to **0.1258 cells²**, close to **0.1237** for the same models given the correct sensor assignment. When only one coordinate reversed, choosing the sensor separately for horizontal and vertical motion reduced error from **1.0745 to 0.1417**. These experiments used a frozen convolutional network and recurrent world model, with no fault labels or endpoint feedback supplied to the input router.
+
+Kellar A. Moore, D33 AI, with Troy Hamner as contributor and ChatGPT as research assistant. The study also traces individual CNN prediction changes and measures how well open-weight language and video models combine their forecasts.
+
+[Scientific paper and abstract](research/triangulating-neural-forecasts/paper/Triangulating_a_Neural_Forecast.pdf) · [Study overview](research/triangulating-neural-forecasts/README.md) · [Adaptive fusion code and results](research/triangulating-neural-forecasts/adaptive_fusion/README.md)
 
 ## D33 Lunar Cargo Mission v7 — "COLDWATER"
 
