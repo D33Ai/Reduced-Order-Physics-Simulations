@@ -28,3 +28,19 @@ For the exact last-layer accounting, let h denote the trained final hidden vecto
 ## Post-hoc reliability reversal
 
 Run `python swap_stress.py --text-lut outputs/text_lut.npz` after the primary text-enabled evaluation. This diagnostic reuses the 2,048 IID test cases, exchanges the measured visual and telemetry tracks before inference, and leaves every trained model, target and calibration weight fixed. Thus the two sensor roles exchange their reliable coordinates. An oracle given the correct exchange uses the original physical posterior after reassigning the observations to their actual laws. Under the stale nominal law some joint observations have zero likelihood; the script separately reports the supported-only result, its coverage, and an all-case comparison with a fixed 1% uniform observation mixture in both the stale and correctly specified likelihoods. The output is `artifacts/swap_stress.json`. This stress was designed after the primary results were available.
+
+## Adaptive fusion after a reliability reversal
+
+The follow-up uses the original two seed-11 networks and their nominal coordinate weights. Each episode supplies three observed positions per sensor and one scoring target, the puck's position at time 5. On identical latent paths and sensor draws, we keep both streams in their nominal order, exchange them, randomize their order independently per episode, or alternate the order every 32 episodes. The metric is mean squared coordinate error in grid cells squared.
+
+| Adaptive method | Evidence available for the current forecast |
+| --- | --- |
+| Recent-outcome output weighting | The two original forecasts and up to 32 previously resolved endpoints. The first episode uses the nominal weights. The current endpoint enters the fit only after prediction. |
+| Current-reading output weighting | A reliability score from the observed tracks interpolates two sets of fixed weights. The second set uses the 1,024 labeled calibration episodes with the streams exchanged. |
+| Input routing | The frozen pair runs on both input orders. A reliability score from the current tracks blends the forecasts. Its history-based variant also uses earlier readings, with equal initial odds and a fixed switch probability of 1/16. |
+
+The reliability score uses frequencies of three-reading tracks measured on 8,192 nominal training episodes, grouped by the known nominal reliable and weak axes. At forecast time neither input routing method uses endpoints or fault labels. A separate reference assigns the inputs using the true wiring. The exploratory per-axis router evaluates four input assignments and can handle a single exchanged coordinate.
+
+The replay uses the original 2,048 test episodes. For the fixed versus current-reading input routing contrast on these cases, a paired percentile bootstrap resamples episodes. Fresh replication uses 24 independent streams of 256 episodes (seeds 880001 through 880024). Its paired percentile intervals resample differences of stream means to retain dependence from history and feedback. Both calculations use 5,000 draws. Wiring scenarios share the same underlying episodes within each stream. Interval estimates condition on the fitted models and calibration. These methods were evaluated on the two task-trained specialists.
+
+From the study directory, run `python adaptive_fusion/run_experiment.py --source . --out adaptive_fusion/results` to reproduce the core results. The [follow-up protocol](adaptive_fusion/README.md) covers the partial-swap and four-assignment runs. The [core results](adaptive_fusion/results/summary.json) and [per-axis results](adaptive_fusion/results/axis_routing.json) give the scores and paired intervals.
